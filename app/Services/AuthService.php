@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Enums\RoleEnum;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Tymon\JWTAuth\Facades\JWTAuth;
@@ -18,7 +19,7 @@ class AuthService
             'password' => Hash::make($data['password']),
         ]);
 
-        // $user->assignRole('manager');
+        $user->assignRole(RoleEnum::MANAGER);
 
         $token = JWTAuth::fromUser($user);
 
