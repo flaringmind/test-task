@@ -1,0 +1,84 @@
+services:
+  app:
+    build:
+      args:
+        user: workhorse
+        uid: 1000
+      context: .
+      dockerfile: ./docker/Dockerfile
+    container_name: testcrm_app
+    restart: unless-stopped
+    environment:
+      - PHP_IDE_CONFIG=serverName=laravel-docker
+    depends_on:
+      - db
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+      - ./docker/xdebug.ini:/usr/local/etc/php/conf.d/xdebug.ini
+    networks:
+      - testcrm_network
+
+  nginx:
+    image: nginx:alpine
+    container_name: testcrm_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - app
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx:/etc/nginx/conf.d
+    networks:
+      - testcrm_network
+
+  db:
+    image: mysql:8.0.42
+    container_name: testcrm_mysql
+    restart: unless-stopped
+    ports:
+      - 3306:3306
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - testcrm_db_data:/var/lib/mysql
+    networks:
+      - testcrm_network
+
+  db_test:
+    image: mysql:8.0.42
+    container_name: testcrm_mysql_test
+    restart: unless-stopped
+    ports:
+      - 3307:3306
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${TEST_DB_DATABASE}
+      MYSQL_USER: ${TEST_DB_USERNAME}
+      MYSQL_PASSWORD: ${TEST_DB_PASSWORD}
+    volumes:
+      - testcrm_test_data:/var/lib/mysql
+    networks:
+      - testcrm_network
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: testcrm_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - testcrm_network
+
+volumes:
+  testcrm_db_data:
+    driver: local
+  testcrm_test_data:
+    driver: local
+
+networks:
+  testcrm_network:
+    driver: bridge
