@@ -43,7 +43,8 @@ class AuthService
 
     public function me()
     {
-        return response()->json(auth()->user());
+        $user = auth()->user()->getRoleNames();
+        return response()->json($user);
     }
 
     public function logout()
