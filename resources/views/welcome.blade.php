@@ -270,6 +270,14 @@
             </main>
         </div>
 
+        <iframe
+            src="http://localhost/feedback-widget"
+            width="500"
+            height="600"
+            style="border:none;"
+        >
+        </iframe>
+
         @if (Route::has('login'))
             <div class="h-14.5 hidden lg:block"></div>
         @endif
