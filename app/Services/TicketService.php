@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Models\Ticket;
 use App\Repositories\CustomerRepository;
 use App\Repositories\MediaRepository;
 use App\Repositories\TicketRepository;
@@ -18,7 +19,12 @@ class TicketService
     )
     {}
 
-    public function storeTicket(array $data, ?array $attachments = null): void
+    public function getStatistics(): array
+    {
+        return $this->ticketRepository->statistics();
+    }
+
+    public function storeTicket(array $data, ?array $attachments = null): Ticket
     {
         $ticket = DB::transaction(function () use ($data) {
             $customer = $this->customerRepository->getOrCreate(
@@ -40,5 +46,7 @@ class TicketService
                 'attachments'
             );
         }
+
+        return $ticket;
     }
 }

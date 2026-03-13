@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 Route::post('register', [AuthController::class, 'register']);
 Route::post('login', [AuthController::class, 'login']);
 
+Route::get('tickets/statistics', [TicketController::class, 'statistics']);
 Route::post('tickets', [TicketController::class, 'store']);
 
 Route::middleware('auth:api')->group(function () {

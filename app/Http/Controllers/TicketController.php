@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreTicketRequest;
+use App\Http\Resources\TicketResource;
+use App\Http\Resources\TicketStatisticsResource;
 use App\Services\TicketService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -15,9 +17,16 @@ class TicketController extends Controller
     {
     }
 
-    public function store(StoreTicketRequest $request): JsonResponse
+    public function statistics(): TicketStatisticsResource
     {
-        $this->ticketService->storeTicket($request->validated(), $request->file('attachments'));
-        return response()->json(['status' => 'Ticket created successfully'], 201);
+        return new TicketStatisticsResource(
+            $this->ticketService->getStatistics()
+        );
+    }
+
+    public function store(StoreTicketRequest $request): TicketResource
+    {
+        $ticket = $this->ticketService->storeTicket($request->validated(), $request->file('attachments'));
+        return new TicketResource($ticket);
     }
 }
