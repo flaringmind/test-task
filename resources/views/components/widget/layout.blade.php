@@ -7,11 +7,11 @@
     <title>Обратная связь</title>
 </head>
 
-<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<body class="bg-white flex items-center justify-center min-h-screen">
 
-<div class="w-full max-w-md">
-    {{ $slot }}
-</div>
+    <div class="w-full max-w-md p-6">
+        {{ $slot }}
+    </div>
 
 </body>
 </html>
