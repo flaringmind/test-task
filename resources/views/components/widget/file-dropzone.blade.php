@@ -1,5 +1,4 @@
 @props([
-    'name' => 'attachments[]',
     'multiple' => true,
 ])
 
@@ -10,7 +9,6 @@
     <input
         type="file"
         id="file-input"
-        name="{{ $name }}"
         @if($multiple) multiple @endif
         class="hidden"
     >

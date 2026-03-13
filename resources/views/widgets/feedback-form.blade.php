@@ -42,9 +42,7 @@
         <x-widget.textarea/>
         <x-widget.input-error id="text-error"/>
 
-        <x-widget.file-dropzone
-            name="attachments[]"
-        />
+        <x-widget.file-dropzone/>
         <x-widget.input-error id="attachments-error"/>
 
         <div id="success" class="hidden bg-green-100 text-green-700 p-2 rounded-lg mb-2"></div>

@@ -35,7 +35,6 @@ class TicketResource extends JsonResource
             'subject' => $this->subject,
             'text' => $this->text,
             'status' => $this->status,
-
             'created_at' => $this->created_at,
         ];
     }

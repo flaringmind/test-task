@@ -98,6 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
             form.reset();
             files = [];
             preview.innerHTML = "";
+            fileInput.value = "";
         } catch (err) {
             success.classList.add('hidden');
 

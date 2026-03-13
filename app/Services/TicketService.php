@@ -47,6 +47,6 @@ class TicketService
             );
         }
 
-        return $ticket;
+        return $ticket->fresh();
     }
 }
