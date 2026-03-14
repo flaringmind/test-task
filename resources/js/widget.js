@@ -1,4 +1,4 @@
-import './app';
+import './bootstrap.js';
 import IMask from "imask";
 
 document.addEventListener("DOMContentLoaded", () => {

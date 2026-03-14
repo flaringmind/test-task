@@ -22,7 +22,7 @@ class TicketController extends Controller
         return view('admin.tickets.show', compact('ticket'));
     }
 
-    public function status_change(Request $request)
+    public function update(Ticket $ticket, Request $request)
     {
 //        $ticket = Ticket::find($ticket->id);
 //        return view('admin.tickets.show', compact('ticket'));
