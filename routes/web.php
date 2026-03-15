@@ -16,7 +16,7 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware('auth')->name('dashboard');
 
-Route::middleware(['auth'])
+Route::middleware(['auth', 'role:manager'])
     ->prefix('/admin')
     ->name('admin.')
     ->group(function () {
