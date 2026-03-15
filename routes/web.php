@@ -8,14 +8,24 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/feedback-widget', function () {
+    return view('widgets.feedback-form');
+});
+
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware('auth')->name('dashboard');
 
-Route::prefix('/admin')->name('admin.')->middleware('auth')->group(function () {
-    Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
-    Route::get('/tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
-    Route::patch('/tickets/{ticket}', [TicketController::class, 'update'])->name('tickets.update');
+Route::middleware(['auth'])
+    ->prefix('/admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/tickets', [TicketController::class, 'index'])
+            ->name('tickets.index');
+        Route::get('/tickets/{ticket}', [TicketController::class, 'show'])
+            ->name('tickets.show');
+        Route::patch('/tickets/{ticket}/status', [TicketController::class, 'updateStatus'])
+            ->name('tickets.update-status');
 });
 
 Route::middleware('auth')->group(function () {
