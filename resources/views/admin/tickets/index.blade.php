@@ -9,19 +9,52 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
-                    <form method="GET" class="mb-4 flex gap-2">
-                        <input type="text" name="email" placeholder="Email">
-                        <input type="text" name="phone" placeholder="Телефон">
-                        <select name="status">
-                            <option value="">Все</option>
-                            <option value="new">Новые</option>
-                            <option value="in_progress">В работе</option>
-                            <option value="processed">Обработано</option>
-                        </select>
-                        <input type="date" name="date_from">
-                        <input type="date" name="date_to">
+                    <form method="GET" action="{{ route('admin.tickets.index') }}"
+                          class="p-4 rounded-lg shadow mb-6">
+                        <div class="flex justify-center gap-3 mx-4 flex justify-center gap-3 mb-6">
+                            <input
+                                type="text"
+                                name="email"
+                                value="{{ request('email') }}"
+                                placeholder="Email"
+                                class="text-gray-900 border rounded p-2">
+                            <input
+                                type="text"
+                                name="phone_number"
+                                value="{{ request('phone_number') }}"
+                                placeholder="Телефон"
+                                class="text-gray-900 border rounded p-2">
+                            <select name="status" class="text-gray-900 border rounded p-2 w-full">
+                                <option value="">Все</option>
+                                <option value="new"
+                                    @selected(request('status') == 'new')>
+                                    Новые
+                                </option>
+                                <option value="in_progress"
+                                    @selected(request('status') == 'in_progress')>
+                                    В работе
+                                </option>
+                                <option value="processed"
+                                    @selected(request('status') == 'processed')>
+                                    Обработанные
+                                </option>
+                            </select>
 
-                        <button type="submit">Фильтр</button>
+                            <input type="date" name="date_from" value="{{request('date_from')}}" class="text-gray-900 border rounded p-2">
+                            <input type="date" name="date_to" value="{{request('date_to')}}" class="text-gray-900 border rounded p-2">
+
+                            <x-secondary-button  type="submit">
+                                Применить
+                            </x-secondary-button>
+
+                            <a href="{{ route('admin.tickets.index') }}"
+                                class="inline-flex items-center px-4 py-2 bg-gray-800 dark:bg-gray-200 border
+                                border-transparent rounded-md font-semibold text-xs text-white dark:text-gray-800 uppercase
+                                tracking-widest hover:bg-gray-700 dark:hover:bg-white">
+                                Сбросить
+                            </a>
+
+                        </div>
                     </form>
 
                     @if (session('success'))
@@ -69,7 +102,10 @@
                                     {{ $ticket->customer->phone_number }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-no-wrap">
-                                    {{ $ticket->status }}
+                                    <span class="px-3 py-2 rounded text-xs {{ $ticket->status->color() }}">
+                                        {{ $ticket->status->label() }}
+                                    </span>
+
                                 </td>
                                 <td class="px-6 py-4 whitespace-no-wrap">
                                     {{ $ticket->created_at->format('d.m.Y H:i') }}

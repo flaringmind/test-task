@@ -15,10 +15,12 @@ class TicketController extends Controller
         $data = $request->all();
 
         $filter = new TicketFilter($data);
-        $tickets = Ticket::filter($filter)
+        $tickets = Ticket::query()
             ->with('customer')
+            ->filter($filter)
             ->latest()
-            ->paginate(15);
+            ->paginate(15)
+            ->withQueryString();
 
         return view('admin.tickets.index', compact('tickets'));
     }
@@ -30,16 +32,17 @@ class TicketController extends Controller
         return view('admin.tickets.show', compact('ticket'));
     }
 
-    public function update(Request $request, Ticket $ticket)
+    public function updateStatus(Request $request, Ticket $ticket)
     {
-        $request->validate([
+        $validated = $request->validate([
             'status' => ['required','in:new,in_progress,processed']
         ]);
 
         $ticket->update([
-            'status' => $request->status
+            'status' => $validated['status'],
+            'manager_responded_at' => now()
         ]);
 
-        return back()->with('success','Статус обновлён');
+        return back()->with('success','Статус заявки обновлён');
     }
 }

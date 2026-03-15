@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\TicketStatusEnum;
 use App\Traits\HasFilter;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -48,6 +49,7 @@ class Ticket extends Model implements HasMedia
     {
         return [
             'manager_responded_at' => 'datetime',
+            'status' => TicketStatusEnum::class
         ];
     }
 }
