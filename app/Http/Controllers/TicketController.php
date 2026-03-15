@@ -24,9 +24,18 @@ class TicketController extends Controller
         );
     }
 
-    public function store(StoreTicketRequest $request): TicketResource
+    public function store(StoreTicketRequest $request): TicketResource | JsonResponse
     {
-        $ticket = $this->ticketService->storeTicket($request->validated(), $request->file('attachments'));
-        return new TicketResource($ticket);
+        try {
+            $ticket = $this->ticketService->storeTicket($request->validated(), $request->file('attachments'));
+
+            return new TicketResource($ticket);
+        } catch (\DomainException $e) {
+            return response()->json([
+                'errors' => [
+                    'ratelimit' => [ $e->getMessage() ]
+                ]
+            ], 429);
+        }
     }
 }

@@ -36,6 +36,12 @@ class TicketService
 
     public function storeTicket(array $data, ?array $attachments = null): Ticket
     {
+        $ticketExists = $this->ticketRepository->hasCustomerSentTicketInPastDay($data);
+
+        if ($ticketExists) {
+            throw new \DomainException('Вы уже отправляли заявку за последние 24 часа');
+        }
+
         $ticket = DB::transaction(function () use ($data) {
             $customer = $this->customerRepository->getOrCreate(
                 ['phone_number' => $data['phone_number']],

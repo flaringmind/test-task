@@ -47,6 +47,7 @@
 
         <div id="success" class="hidden bg-green-100 text-green-700 p-2 rounded-lg mb-2"></div>
         <div id="error" class="hidden bg-red-100 text-red-700 p-2 rounded-lg mb-2"></div>
+        <div id="ratelimit-error" class="hidden bg-red-100 text-red-700 p-2 rounded-lg mb-2"></div>
 
         <x-widget.button>
             Отправить заявку

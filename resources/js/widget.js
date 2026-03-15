@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (err) {
             success.classList.add('hidden');
 
-            ['name','email','phone_number','subject','text','attachments'].forEach(f => {
+            ['name','email','phone_number','subject','text','attachments, ratelimit'].forEach(f => {
                 const el = document.getElementById(f+'-error');
                 if(el) el.classList.add('hidden');
                 if(el) el.innerText = '';

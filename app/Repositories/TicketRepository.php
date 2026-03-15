@@ -27,6 +27,16 @@ class TicketRepository
         ];
     }
 
+    public function hasCustomerSentTicketInPastDay(array $data): bool
+    {
+        return Ticket::pastDay()
+            ->whereHas('customer', function ($q) use ($data) {
+                $q->where('email', $data['email'])
+                    ->orWhere('phone_number', $data['phone_number']);
+            })
+            ->exists();
+    }
+
     public function create(array $data): Ticket
     {
         return Ticket::create($data);
