@@ -2,11 +2,22 @@
 
 namespace App\Repositories;
 
+use App\Contracts\FilterInterface;
 use App\Models\Ticket;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class TicketRepository
 {
+    public function getFilteredTickets(FilterInterface $filter): LengthAwarePaginator
+    {
+        return Ticket::query()
+            ->with('customer')
+            ->filter($filter)
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
+    }
+
     public function statistics(): array
     {
         return [

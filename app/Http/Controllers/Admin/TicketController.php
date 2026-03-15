@@ -4,23 +4,22 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Filters\TicketFilter;
+use App\Http\Requests\Admin\TicketIndexRequest;
+use App\Http\Requests\Admin\TicketStatusUpdateRequest;
 use App\Models\Ticket;
+use App\Services\TicketService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class TicketController extends Controller
 {
-    public function index(Request $request): View
-    {
-        $data = $request->all();
+    public function __construct(private TicketService $ticketService)
+    {}
 
-        $filter = new TicketFilter($data);
-        $tickets = Ticket::query()
-            ->with('customer')
-            ->filter($filter)
-            ->latest()
-            ->paginate(15)
-            ->withQueryString();
+    public function index(TicketIndexRequest $request): View
+    {
+        $data = $request->validatedFilters();
+        $tickets = $this->ticketService->getFilteredTickets($data);
 
         return view('admin.tickets.index', compact('tickets'));
     }
@@ -32,11 +31,9 @@ class TicketController extends Controller
         return view('admin.tickets.show', compact('ticket'));
     }
 
-    public function updateStatus(Request $request, Ticket $ticket)
+    public function updateStatus(TicketStatusUpdateRequest $request, Ticket $ticket)
     {
-        $validated = $request->validate([
-            'status' => ['required','in:new,in_progress,processed']
-        ]);
+        $validated = $request->validated();
 
         $ticket->update([
             'status' => $validated['status'],
