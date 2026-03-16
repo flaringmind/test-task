@@ -273,7 +273,7 @@
         <iframe
             src="http://localhost/feedback-widget"
             width="400"
-            height="500"
+            height="600"
             style="border:none;"
         >
         </iframe>
