@@ -1,0 +1,222 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Ticket API",
+        "description": "API для работы с заявками",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api",
+            "description": "API Server"
+        }
+    ],
+    "paths": {
+        "/api/tickets": {
+            "post": {
+                "tags": [
+                    "Tickets"
+                ],
+                "summary": "Создание заявки",
+                "operationId": "207b27c43daada6d7078e84c48a2da90",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/StoreTicketRequest"
+                },
+                "responses": {
+                    "200": {
+                        "description": "Созданная заявка",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TicketSchema"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Превышен лимит заявок",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "errors": {
+                                            "properties": {
+                                                "ratelimit": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Вы уже отправляли заявку за последние 24 часа"
+                                                    ]
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/tickets/statistics": {
+            "get": {
+                "tags": [
+                    "Tickets"
+                ],
+                "summary": "Получить статистику заявок",
+                "operationId": "7173ec76734a86cea2f02c2e48b13965",
+                "responses": {
+                    "200": {
+                        "description": "Статистика заявок",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TicketStatistics"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "TicketSchema": {
+                "properties": {
+                    "data": {
+                        "properties": {
+                            "id": {
+                                "type": "integer",
+                                "example": 95
+                            },
+                            "customer": {
+                                "properties": {
+                                    "id": {
+                                        "type": "integer",
+                                        "example": 40
+                                    },
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Delilah Frank"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "example": "sakomasoti@mailinator.com"
+                                    },
+                                    "phone_number": {
+                                        "type": "string",
+                                        "example": "+15277799732"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "attachments": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "format": "binary"
+                                },
+                                "example": []
+                            },
+                            "subject": {
+                                "type": "string",
+                                "example": "Nostrud autem quaerat ea quasi facilis magnam magn"
+                            },
+                            "text": {
+                                "type": "string",
+                                "example": "Rem exercitation in dolor et proident rerum sit"
+                            },
+                            "status": {
+                                "type": "string",
+                                "example": "new"
+                            },
+                            "created_at": {
+                                "type": "string",
+                                "format": "date-time",
+                                "example": "2026-03-16T17:29:15.000000Z"
+                            }
+                        },
+                        "type": "object"
+                    }
+                },
+                "type": "object"
+            },
+            "TicketStatistics": {
+                "properties": {
+                    "past_day": {
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "past_week": {
+                        "type": "integer",
+                        "example": 20
+                    },
+                    "past_month": {
+                        "type": "integer",
+                        "example": 80
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "requestBodies": {
+            "StoreTicketRequest": {
+                "required": true,
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "required": [
+                                "name",
+                                "email",
+                                "phone_number",
+                                "subject",
+                                "text"
+                            ],
+                            "properties": {
+                                "name": {
+                                    "type": "string",
+                                    "example": "John Doe"
+                                },
+                                "email": {
+                                    "type": "string",
+                                    "example": "john@doe.com"
+                                },
+                                "phone_number": {
+                                    "type": "string",
+                                    "example": "+111234567890"
+                                },
+                                "subject": {
+                                    "type": "string",
+                                    "example": "User cannot login"
+                                },
+                                "text": {
+                                    "type": "string",
+                                    "example": "User cannot login"
+                                },
+                                "attachments": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                }
+                            },
+                            "type": "object"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Tickets",
+            "description": "API для работы с заявками"
+        }
+    ]
+}
