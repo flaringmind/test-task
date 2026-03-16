@@ -23,7 +23,6 @@ class TicketService
 
     public function getFilteredTickets(array $data): LengthAwarePaginator
     {
-        //$filter = app(TicketFilter::class, ['data' => $data]);
         $filter = new TicketFilter($data);
 
         return $this->ticketRepository->getFilteredTickets($filter);
@@ -49,9 +48,9 @@ class TicketService
             );
 
             return $this->ticketRepository->create([
-                    'customer_id' => $customer->id,
-                    'subject' => $data['subject'],
-                    'text' => $data['text']
+                'customer_id' => $customer->id,
+                'subject' => $data['subject'],
+                'text' => $data['text']
             ]);
         });
 
