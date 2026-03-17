@@ -4,13 +4,6 @@
 
 ---
 
-### Техническое задание к проекту
-![assignment-part1.jpg](https://github.com/flaringmind/test-task/raw/main/storage/readme/assignment-part1.jpg)
-
-![assignment-part2.jpg](https://github.com/flaringmind/test-task/raw/main/storage/readme/assignment-part2.jpg)
-
----
-
 Проект состоит из встраиваемого виджета (iframe), API для создания заявок и вывода статистики по заявкам, админ-панели доступной для пользователей с ролью менеджер.
 
 Используемые технологии:
@@ -96,4 +89,9 @@ docker compose exec app setup
 /api/documentation
 ```
 
+---
 
+### Техническое задание к проекту
+![assignment-part1.jpg](https://github.com/flaringmind/test-task/raw/main/storage/readme/assignment-part1.jpg)
+
+![assignment-part2.jpg](https://github.com/flaringmind/test-task/raw/main/storage/readme/assignment-part2.jpg)
